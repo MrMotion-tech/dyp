@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DY Pay — Earn Rewards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#2563eb;
+  --primary-light:#3b82f6;
+  --primary-dark:#1d4ed8;
+  --primary-soft:#eff6ff;
+  --sky:#0ea5e9;
+  --bg:#f7faff;
+  --bg-card:#ffffff;
+  --bg-soft:#eff6ff;
+  --text:#0b1220;
+  --text-muted:#64748b;
+  --border:#e2e8f0;
+  --green:#059669;
+  --red:#dc2626;
+  --shadow:0 15px 40px rgba(15,23,42,.08);
+  --radius:14px;
+  --transition:.35s cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:10px}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.hidden{display:none !important}
+
+/* ============================================================
+   SHARED
+   ============================================================ */
+.logo{
+  font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:700;
+  letter-spacing:-.4px;color:var(--text);line-height:1.1;display:inline-block;
+}
+.logo span{color:var(--primary)}
+.logo small{
+  display:block;font-family:'Inter',sans-serif;font-size:.56rem;font-weight:600;
+  letter-spacing:3.2px;color:var(--text-muted);margin-top:3px;
+}
+.section-label{
+  font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--primary);
+  font-weight:700;margin-bottom:10px;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--primary);color:#fff;padding:13px 28px;border:none;border-radius:50px;
+  font-weight:600;font-size:.88rem;cursor:pointer;transition:var(--transition);letter-spacing:.2px;
+}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,99,235,.28)}
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;
+  color:var(--text);padding:12px 24px;border:1.5px solid var(--border);border-radius:50px;
+  font-weight:500;font-size:.85rem;cursor:pointer;transition:var(--transition);
+}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary-dark);transform:translateY(-2px)}
+.btn-block{width:100%}
+.btn-primary:disabled,.btn-outline:disabled{opacity:.45;cursor:not-allowed;transform:none !important;box-shadow:none !important}
+.form-error{
+  display:none;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.22);
+  color:var(--red);font-size:.8rem;padding:10px 14px;border-radius:9px;margin-bottom:14px;
+}
+.form-error.show{display:block}
+
+/* ============================================================
+   AUTH SCREEN
+   ============================================================ */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr}
+.auth-aside{
+  background:var(--bg-soft);padding:52px 60px;display:flex;flex-direction:column;
+  justify-content:space-between;position:relative;overflow:hidden;
+}
+.auth-aside::after{
+  content:'';position:absolute;right:-140px;bottom:-160px;width:440px;height:440px;
+  border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(37,99,235,.20),transparent 68%);
+}
+.auth-aside::before{
+  content:'';position:absolute;left:-90px;top:-90px;width:260px;height:260px;border-radius:50%;
+  border:1px solid rgba(37,99,235,.16);
+}
+.auth-copy{position:relative;z-index:2;max-width:470px}
+.auth-copy h1{
+  font-family:'Sora',sans-serif;font-size:clamp(2rem,3.2vw,2.85rem);
+  font-weight:700;line-height:1.18;letter-spacing:-.8px;margin-bottom:16px;
+}
+.auth-copy h1 em{font-style:normal;color:var(--primary)}
+.auth-copy p{color:var(--text-muted);font-size:.96rem;font-weight:400;max-width:400px}
+.auth-points{list-style:none;margin-top:26px;display:grid;gap:11px}
+.auth-points li{display:flex;align-items:center;gap:12px;font-size:.87rem;color:var(--text);font-weight:500}
+.auth-points i{
+  width:20px;height:20px;border-radius:50%;background:rgba(37,99,235,.12);color:var(--primary-dark);
+  font-size:.6rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.auth-foot{font-size:.72rem;color:var(--text-muted);position:relative;z-index:2;letter-spacing:.3px}
+
+.auth-main{background:#fff;display:flex;align-items:center;justify-content:center;padding:44px 28px}
+.auth-card{width:100%;max-width:400px}
+.auth-tabs{display:flex;gap:26px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.auth-tab{
+  background:none;border:none;padding:0 0 13px;font-size:.88rem;font-weight:600;color:var(--text-muted);
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--transition);
+}
+.auth-tab.active{color:var(--primary-dark);border-color:var(--primary)}
+.auth-form h2{font-family:'Sora',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.auth-sub{color:var(--text-muted);font-size:.86rem;margin-bottom:22px}
+.field{margin-bottom:15px}
+.field label{
+  display:block;font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:7px;
+}
+.field input,.field select{
+  width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:10px;background:#fff;
+  font-family:inherit;font-size:.9rem;color:var(--text);transition:var(--transition);
+}
+.field input::placeholder{color:#9aa8bc;font-weight:400}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check-line{display:flex;gap:9px;align-items:flex-start;margin:4px 0 18px}
+.check-line input{margin-top:3px;accent-color:var(--primary);width:15px;height:15px;flex-shrink:0}
+.check-line span{font-size:.77rem;color:var(--text-muted);line-height:1.5}
+.auth-switch{text-align:center;font-size:.82rem;color:var(--text-muted);margin-top:18px}
+.auth-switch a{color:var(--primary-dark);font-weight:600}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;position:relative;
+}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.balance-pill{
+  display:flex;align-items:center;gap:8px;background:rgba(37,99,235,.07);
+  border:1px solid rgba(37,99,235,.24);color:var(--primary-dark);padding:8px 16px;
+  border-radius:50px;font-weight:700;font-size:.83rem;white-space:nowrap;
+}
+.balance-pill i{font-size:.8rem}
+.avatar{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg-soft);
+  color:var(--primary-dark);font-weight:700;font-size:.76rem;cursor:pointer;transition:var(--transition);
+  display:flex;align-items:center;justify-content:center;letter-spacing:.5px;
+}
+.avatar:hover{border-color:var(--primary);background:#fff}
+.user-menu{
+  position:absolute;top:66px;right:24px;width:240px;background:#fff;border:1px solid var(--border);
+  border-radius:12px;box-shadow:0 20px 50px rgba(15,23,42,.12);padding:8px;z-index:950;
+}
+.um-head{padding:12px 14px 14px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.um-head strong{display:block;font-size:.88rem}
+.um-head span{display:block;font-size:.75rem;color:var(--text-muted);word-break:break-all}
+.user-menu button{
+  width:100%;text-align:left;background:none;border:none;padding:11px 14px;border-radius:8px;
+  font-size:.83rem;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s;
+}
+.user-menu button:hover{background:var(--bg-soft);color:var(--primary-dark)}
+
+.tabs{
+  max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:none;border:none;padding:12px 15px;font-size:.83rem;font-weight:500;color:var(--text-muted);
+  cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:var(--transition);
+  display:flex;align-items:center;gap:8px;
+}
+.tab i{font-size:.78rem}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--primary-dark);border-color:var(--primary);font-weight:700}
+
+.main{max-width:1180px;margin:0 auto;padding:30px 24px 80px;width:100%;flex:1}
+.view{display:none;animation:fadeUp .35s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.view-head{margin-bottom:22px}
+.view-head h2{font-family:'Sora',sans-serif;font-size:clamp(1.45rem,3vw,1.85rem);font-weight:700;letter-spacing:-.6px;line-height:1.2}
+.view-head p{color:var(--text-muted);font-size:.88rem;margin-top:4px}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.balance-card{
+  background:linear-gradient(135deg,#3b82f6 0%,#2563eb 48%,#1e40af 100%);
+  color:#fff;border-radius:18px;padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:0 18px 42px rgba(37,99,235,.28);
+}
+.balance-card::after{
+  content:'';position:absolute;right:-70px;top:-90px;width:270px;height:270px;border-radius:50%;
+  background:rgba(255,255,255,.09);
+}
+.balance-card::before{
+  content:'';position:absolute;right:40px;bottom:-70px;width:150px;height:150px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+}
+.bc-label{font-size:.66rem;letter-spacing:3px;text-transform:uppercase;opacity:.9;font-weight:700}
+.bc-amount{
+  font-family:'Sora',sans-serif;font-size:clamp(2rem,5vw,2.7rem);font-weight:700;letter-spacing:-1.2px;
+  line-height:1.1;margin:6px 0 20px;position:relative;z-index:2;
+}
+.bc-row{display:flex;gap:34px;flex-wrap:wrap;position:relative;z-index:2}
+.bc-row div span{display:block;font-size:.6rem;letter-spacing:1.6px;text-transform:uppercase;opacity:.82;font-weight:600}
+.bc-row div strong{font-size:.98rem;font-weight:600}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.stat{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.stat .s-label{font-size:.64rem;color:var(--text-muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.stat .s-value{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.5px;margin-top:4px}
+
+.banner{
+  display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--border);border-left:3px solid var(--primary);
+  border-radius:12px;padding:18px 22px;margin-bottom:22px;
+}
+.banner strong{font-size:.92rem;display:block}
+.banner p{color:var(--text-muted);font-size:.82rem;margin-top:2px;max-width:560px}
+.banner.pending{border-left-color:var(--sky);background:#f0f9ff}
+
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.card + .card{margin-top:18px}
+.card-title{font-family:'Sora',sans-serif;font-size:1.02rem;font-weight:700;letter-spacing:-.3px;margin-bottom:4px}
+.card-sub{color:var(--text-muted);font-size:.82rem;margin-bottom:18px}
+
+.act-item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}
+.act-item:last-child{border-bottom:none}
+.act-ico{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;flex-shrink:0;
+}
+.act-ico.credit{background:rgba(5,150,105,.1);color:var(--green)}
+.act-ico.debit{background:rgba(220,38,38,.08);color:var(--red)}
+.act-body{flex:1;min-width:0}
+.act-body strong{display:block;font-size:.84rem;font-weight:600}
+.act-body span{font-size:.72rem;color:var(--text-muted)}
+.act-amt{font-size:.84rem;font-weight:700;white-space:nowrap}
+.act-amt.credit{color:var(--green)}
+.act-amt.debit{color:var(--red)}
+.empty{color:var(--text-muted);font-size:.84rem;padding:18px 0;text-align:center}
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.quick{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;
+  cursor:pointer;transition:var(--transition);text-align:left;
+}
+.quick:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:var(--shadow)}
+.quick i{color:var(--primary);font-size:1.05rem;margin-bottom:10px;display:block}
+.quick strong{display:block;font-size:.86rem;font-weight:700}
+.quick span{font-size:.75rem;color:var(--text-muted)}
+
+/* ============================================================
+   QUIZZES
+   ============================================================ */
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
+.quiz-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;
+  transition:var(--transition);display:flex;flex-direction:column;gap:8px;
+}
+.quiz-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:var(--shadow)}
+.qc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qc-cat{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.qc-reward{
+  color:var(--primary-dark);font-weight:700;font-size:.72rem;background:rgba(37,99,235,.09);
+  padding:4px 11px;border-radius:50px;white-space:nowrap;
+}
+.quiz-card h3{font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;letter-spacing:-.3px;line-height:1.35}
+.qc-desc{font-size:.78rem;color:var(--text-muted);margin-bottom:6px}
+.quiz-card .btn-primary,.quiz-card .btn-outline{margin-top:auto}
+
+/* ============================================================
+   ADS
+   ============================================================ */
+.ad-frame{
+  aspect-ratio:16/9;background:#0b1220;border-radius:14px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.ad-label{
+  position:absolute;top:13px;left:15px;font-size:.58rem;letter-spacing:2.2px;text-transform:uppercase;
+  color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:4px;z-index:3;
+}
+.ad-stage{text-align:center;z-index:2;padding:0 20px}
+.ad-stage i{font-size:2.4rem;color:rgba(255,255,255,.35);margin-bottom:12px;display:block}
+.ad-stage p{font-size:.82rem;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.ad-stage.playing i{color:var(--primary-light);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.ad-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.13);z-index:3}
+.ad-progress{height:100%;width:0;background:var(--primary-light);transition:width 1s linear}
+.ad-timer{
+  position:absolute;bottom:16px;right:17px;font-size:.76rem;color:rgba(255,255,255,.75);
+  font-variant-numeric:tabular-nums;z-index:3;letter-spacing:.5px;
+}
+.ad-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:var(--transition);
+}
+.modal.open{opacity:1;pointer-events:all}
+.modal-overlay{position:absolute;inset:0;background:rgba(11,18,32,.5);backdrop-filter:blur(5px)}
+.modal-box{
+  position:relative;background:#fff;border-radius:16px;max-width:560px;width:100%;
+  padding:32px 34px;max-height:88vh;overflow-y:auto;box-shadow:0 40px 80px rgba(11,18,32,.24);
+  transform:translateY(14px) scale(.985);transition:var(--transition);
+}
+.modal.open .modal-box{transform:none}
+.modal-close{
+  position:absolute;top:14px;right:16px;background:none;border:none;color:var(--text-muted);
+  font-size:1.15rem;cursor:pointer;transition:var(--transition);padding:6px;line-height:1;
+}
+.modal-close:hover{color:var(--text);transform:rotate(90deg)}
+.modal-box h2{font-family:'Sora',sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.modal-sub{color:var(--text-muted);font-size:.85rem;margin-bottom:22px}
+
+/* activation */
+.pay-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pay-num{
+  background:var(--bg-soft);border:1px solid #dbeafe;border-radius:11px;padding:15px 16px;
+  text-align:center;
+}
+.pay-num span{display:block;font-size:.6rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.pay-num strong{
+  display:block;font-family:'Sora',sans-serif;font-size:.98rem;color:var(--text);
+  margin-top:6px;letter-spacing:.5px;font-weight:700;
+}
+.pay-note{
+  font-size:.78rem;color:var(--text-muted);background:#f0f9ff;border:1px solid rgba(37,99,235,.18);
+  border-radius:9px;padding:12px 15px;margin-bottom:20px;line-height:1.55;
+}
+.pay-note strong{color:var(--primary-dark)}
+.fee-line{
+  display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);padding:13px 0;margin-bottom:20px;
+}
+.fee-line span{font-size:.82rem;color:var(--text-muted)}
+.fee-line strong{font-family:'Sora',sans-serif;font-size:1.25rem;color:var(--primary-dark);font-weight:700;letter-spacing:-.5px}
+
+/* quiz modal */
+.quiz-progress{height:4px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.quiz-progress div{height:100%;background:var(--primary);transition:width .35s ease}
+.quiz-meta{font-size:.66rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:8px}
+.quiz-q{font-family:'Sora',sans-serif;font-size:1.12rem;font-weight:700;letter-spacing:-.4px;line-height:1.4;margin-bottom:20px}
+.q-option{
+  display:flex;gap:13px;align-items:center;padding:13px 16px;border:1px solid var(--border);
+  border-radius:10px;cursor:pointer;transition:.2s;font-size:.88rem;margin-bottom:9px;background:#fff;
+}
+.q-option:hover{border-color:var(--primary-light);background:var(--primary-soft)}
+.q-option.selected{border-color:var(--primary);background:rgba(37,99,235,.06)}
+.qmark{
+  width:23px;height:23px;border-radius:50%;border:1px solid var(--border);display:flex;
+  align-items:center;justify-content:center;font-size:.66rem;font-weight:700;color:var(--text-muted);
+  flex-shrink:0;background:#fff;transition:.2s;
+}
+.q-option.selected .qmark{background:var(--primary);border-color:var(--primary);color:#fff}
+.quiz-actions{display:flex;gap:10px;margin-top:20px}
+.quiz-actions button{flex:1}
+.quiz-result{text-align:center;padding:12px 0 4px}
+.qr-icon{
+  width:66px;height:66px;border-radius:50%;background:rgba(37,99,235,.1);color:var(--primary-dark);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 16px;
+}
+.qr-score{font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.qr-text{color:var(--text-muted);font-size:.86rem;margin-top:6px}
+.qr-earn{
+  font-family:'Sora',sans-serif;font-size:1.4rem;color:var(--primary-dark);font-weight:700;
+  letter-spacing:-.5px;margin:14px 0 22px;
+}
+
+/* toast */
+.toast{
+  position:fixed;bottom:26px;right:26px;background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:14px 22px;color:var(--text);font-size:.85rem;
+  box-shadow:0 18px 44px rgba(11,18,32,.12);z-index:5000;transform:translateY(110px);opacity:0;
+  transition:var(--transition);display:flex;align-items:center;gap:11px;max-width:calc(100vw - 40px);
+}
+.toast.show{transform:none;opacity:1}
+.toast i{color:var(--primary);font-size:1.05rem}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:960px){
+  .auth{grid-template-columns:1fr}
+  .auth-aside{display:none}
+  .auth-main{min-height:100vh;padding:36px 22px}
+  .grid-3,.quick-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .topbar-inner{padding:12px 18px}
+  .main{padding:22px 18px 70px}
+  .tabs{padding:0 14px}
+  .tab{padding:11px 11px;font-size:.78rem}
+  .tab i{display:none}
+  .grid-3,.quick-grid{grid-template-columns:1fr}
+  .balance-card{padding:24px 22px}
+  .bc-row{gap:24px}
+  .modal-box{padding:26px 20px}
+  .pay-box{grid-template-columns:1fr}
+  .quiz-grid{grid-template-columns:1fr}
+  .user-menu{right:12px;width:calc(100vw - 36px)}
+  .toast{right:16px;left:16px;bottom:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     AUTH
+     ============================================================ -->
+<section class="auth" id="authScreen">
+  <aside class="auth-aside">
+    <a href="#" class="logo">DY<span>Pay</span><small>EARN · LEARN · WITHDRAW</small></a>
+
+    <div class="auth-copy">
+      <div class="section-label">Rewards platform</div>
+      <h1>Turn your spare<br />time into <em>real earnings.</em></h1>
+      <p>Answer short quizzes, watch sponsored ads and withdraw your balance straight to your mobile money wallet.</p>
+      <ul class="auth-points">
+        <li><i class="fas fa-check"></i> Payouts credited instantly after each task</li>
+        <li><i class="fas fa-check"></i> Withdrawals to Airtel, MTN and Zamtel Money</li>
+        <li><i class="fas fa-check"></i> Transparent daily limits — no hidden rules</li>
+      </ul>
+    </div>
+
+    <div class="auth-foot">&copy; 2026 DY Pay. All rights reserved.</div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="signin">Sign in</button>
+        <button class="auth-tab" data-auth="signup">Create account</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <form class="auth-form" id="signinForm" novalidate>
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to continue earning.</p>
+        <div class="field">
+          <label for="siContact">Email or phone number</label>
+          <input id="siContact" type="text" placeholder="you@example.com or 0971234567" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="siPass">Password</label>
+          <input id="siPass" type="password" placeholder="Your password" autocomplete="current-password" />
+        </div>
+        <div class="form-error" id="siError"></div>
+        <button type="submit" class="btn-primary btn-block">Sign in <i class="fas fa-arrow-right"></i></button>
+        <p class="auth-switch">Don't have an account? <a href="#" data-auth-go="signup">Create one</a></p>
+      </form>
+
+      <!-- SIGN UP -->
+      <form class="auth-form hidden" id="signupForm" novalidate>
+        <h2>Create your account</h2>
+        <p class="auth-sub">It takes less than a minute.</p>
+        <div class="field">
+          <label for="suName">Full name</label>
+          <input id="suName" type="text" placeholder="e.g. Daniel Mwansa" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="suContact">Email or phone number</label>
+          <input id="suContact" type="text" placeholder="you@example.com or 0971234567" autocomplete="username" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="suPass">Password</label>
+            <input id="suPass" type="password" placeholder="Min. 6 characters" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="suPass2">Confirm password</label>
+            <input id="suPass2" type="password" placeholder="Repeat password" autocomplete="new-password" />
+          </div>
+        </div>
+        <div class="check-line">
+          <input type="checkbox" id="suTerms" />
+          <span>I agree to the Terms of Service and Privacy Policy, and confirm I am 18 years or older.</span>
+        </div>
+        <div class="form-error" id="suError"></div>
+        <button type="submit" class="btn-primary btn-block">Create account <i class="fas fa-arrow-right"></i></button>
+        <p class="auth-switch">Already registered? <a href="#" data-auth-go="signin">Sign in</a></p>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================
+     APP
+     ============================================================ -->
+<div class="app hidden" id="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="logo">DY<span>Pay</span><small>REWARDS</small></a>
+      <div class="topbar-right">
+        <div class="balance-pill"><i class="fas fa-wallet"></i> <span id="topBalance">ZK 0.00</span></div>
+        <button class="avatar" id="avatarBtn"><span id="avatarInitials">DP</span></button>
+      </div>
+
+      <div class="user-menu hidden" id="userMenu">
+        <div class="um-head">
+          <strong id="umName">—</strong>
+          <span id="umContact">—</span>
+        </div>
+        <button id="signOutBtn"><i class="fas fa-arrow-right-from-bracket"></i> Sign out</button>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="dashboard"><i class="fas fa-house"></i> Dashboard</button>
+      <button class="tab" data-view="quizzes"><i class="fas fa-circle-question"></i> Quizzes</button>
+      <button class="tab" data-view="ads"><i class="fas fa-play"></i> Watch &amp; Earn</button>
+      <button class="tab" data-view="withdraw"><i class="fas fa-money-bill-transfer"></i> Withdraw</button>
+      <button class="tab" data-view="account"><i class="fas fa-user"></i> Account</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="view active" id="view-dashboard"></section>
+    <section class="view" id="view-quizzes"></section>
+    <section class="view" id="view-ads"></section>
+    <section class="view" id="view-withdraw"></section>
+    <section class="view" id="view-account"></section>
+  </main>
+</div>
+
+<!-- ============================================================
+     ACTIVATION MODAL
+     ============================================================ -->
+<div class="modal" id="activationModal">
+  <div class="modal-overlay" data-close="activationModal"></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close="activationModal"><i class="fas fa-times"></i></button>
+    <h2>Activate your account</h2>
+    <p class="modal-sub">A one-time activation fee unlocks quizzes, ad rewards and withdrawals.</p>
+
+    <div class="pay-box">
+      <!-- Add your receiving numbers inside the <strong> tags -->
+      <div class="pay-num">
+        <span>Airtel Money</span>
+        <strong id="payNum1">— — — —</strong>
+      </div>
+      <div class="pay-num">
+        <span>MTN Money</span>
+        <strong id="payNum2">— — — —</strong>
+      </div>
+    </div>
+
+    <p class="pay-note">
+      Send <strong>ZK 100</strong> to each of the accounts above, then enter the transaction reference
+      and the number you paid from below. Verification is usually completed within a few minutes.
+    </p>
+
+    <div class="fee-line">
+      <span>Activation fee</span>
+      <strong>ZK 100.00</strong>
+    </div>
+
+    <div class="field">
+      <label for="actRef">Transaction reference</label>
+      <input id="actRef" type="text" placeholder="e.g. 1234567890" />
+    </div>
+    <div class="field">
+      <label for="actPhone">Number you paid from</label>
+      <input id="actPhone" type="tel" placeholder="e.g. 0971234567" />
+    </div>
+    <div class="form-error" id="actError"></div>
+    <button class="btn-primary btn-block" id="actSubmit">
+      <i class="fas fa-paper-plane"></i> Submit payment details
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     QUIZ MODAL
+     ============================================================ -->
+<div class="modal" id="quizModal">
+  <div class="modal-overlay" data-close="quizModal"></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close="quizModal"><i class="fas fa-times"></i></button>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const ACTIVATION_FEE   = 100;    // ZK
+const MIN_WITHDRAW     = 100;    // ZK
+const AD_REWARD        = 1.50;   // ZK per ad
+const AD_DURATION      = 15;     // seconds
+const AD_DAILY_LIMIT   = 15;
+const PER_CORRECT      = 4;      // ZK per correct answer
+const PERFECT_BONUS    = 5;      // ZK bonus for 5/5
+
+const USERS_KEY   = 'dypay.users.v1';
+const SESSION_KEY = 'dypay.session.v1';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+function money(n){
+  return 'ZK ' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function hashPassword(pw){
+  let h = 5381;
+  for (let i = 0; i < pw.length; i++) h = ((h << 5) + h + pw.charCodeAt(i)) | 0;
+  return 'h' + (h >>> 0).toString(36);
+}
+function isEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+function isPhone(v){ return /^\+?\d{9,15}$/.test(v.replace(/[\s-]/g, '')); }
+function initials(name){
+  return name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+function todayKey(){ return new Date().toISOString().slice(0, 10); }
+function timeAgo(ts){
+  const d = Math.floor((Date.now() - ts) / 1000);
+  if (d < 60) return 'Just now';
+  if (d < 3600) return Math.floor(d / 60) + ' min ago';
+  if (d < 86400) return Math.floor(d / 3600) + ' hr ago';
+  return Math.floor(d / 86400) + ' d ago';
+}
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function setUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function persist(){
+  if (!state.user) return;
+  const users = getUsers();
+  users[state.user.id] = state.user;
+  setUsers(users);
+}
+function loadSessionUser(){
+  const id = localStorage.getItem(SESSION_KEY);
+  if (!id) return null;
+  return getUsers()[id] || null;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  user: null,
+  view: 'dashboard',
+  quiz: null,
+  adTimer: null,
+  adRemaining: 0
+};
+
+/* ============================================================
+   QUIZ CONTENT
+   ============================================================ */
+const QUIZZES = [
+  {
+    id: 'q1', title: 'General Knowledge', category: 'Basics',
+    questions: [
+      { q: 'What is the capital city of Zambia?', options: ['Lusaka', 'Harare', 'Nairobi', 'Gaborone'], a: 0 },
+      { q: 'Which planet is known as the Red Planet?', options: ['Venus', 'Mars', 'Jupiter', 'Mercury'], a: 1 },
+      { q: 'How many continents are there on Earth?', options: ['Five', 'Six', 'Seven', 'Eight'], a: 2 },
+      { q: 'Which gas do plants absorb from the atmosphere?', options: ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Hydrogen'], a: 1 },
+      { q: 'Who wrote the play "Romeo and Juliet"?', options: ['Charles Dickens', 'William Shakespeare', 'Jane Austen', 'Ernest Hemingway'], a: 1 }
+    ]
+  },
+  {
+    id: 'q2', title: 'Everyday Money', category: 'Finance',
+    questions: [
+      { q: 'What does a "budget" mean?', options: ['A plan for income and expenses', 'A type of bank loan', 'A tax refund', 'A savings account'], a: 0 },
+      { q: 'If you save ZK 200 every month, how much will you have after 6 months?', options: ['ZK 800', 'ZK 1,000', 'ZK 1,200', 'ZK 1,400'], a: 2 },
+      { q: 'Which of these is a need rather than a want?', options: ['Cinema ticket', 'Rent', 'Designer bag', 'Streaming subscription'], a: 1 },
+      { q: 'What is interest?', options: ['A tax on goods', 'Money paid for the use of borrowed money', 'A discount at checkout', 'A monthly salary'], a: 1 },
+      { q: 'An emergency fund should ideally cover how many months of expenses?', options: ['1 month', '2 months', '3 to 6 months', '12 to 24 months'], a: 2 }
+    ]
+  },
+  {
+    id: 'q3', title: 'Tech & Internet', category: 'Technology',
+    questions: [
+      { q: 'What does "URL" stand for?', options: ['Uniform Resource Locator', 'Universal Reading Link', 'User Registered Login', 'Unified Routing Layer'], a: 0 },
+      { q: 'Which prefix indicates a secure website?', options: ['http://', 'https://', 'ftp://', 'www.'], a: 1 },
+      { q: 'What does "2FA" mean?', options: ['Two-file archive', 'Two-factor authentication', 'Twice-fast access', 'Two-form approval'], a: 1 },
+      { q: 'Which of these is the strongest password?', options: ['password123', 'Daniel2024', 'T7#kL9!pQ2', 'qwerty'], a: 2 },
+      { q: 'What is "phishing"?', options: ['A way to speed up a computer', 'A fraudulent attempt to obtain sensitive information', 'A type of antivirus scan', 'A method of storing files'], a: 1 }
+    ]
+  },
+  {
+    id: 'q4', title: 'Zambia & Africa', category: 'Geography',
+    questions: [
+      { q: 'What is the currency of Zambia?', options: ['Zambian Kwacha', 'Zambian Dollar', 'Zambian Shilling', 'Zambian Rand'], a: 0 },
+      { q: 'Victoria Falls lies on which river?', options: ['Congo', 'Zambezi', 'Luangwa', 'Kafue'], a: 1 },
+      { q: 'How many provinces does Zambia have?', options: ['Eight', 'Nine', 'Ten', 'Twelve'], a: 2 },
+      { q: 'Which country borders Zambia to the south?', options: ['Tanzania', 'Zimbabwe', 'Angola', 'Malawi'], a: 1 },
+      { q: 'In which year did Zambia gain independence?', options: ['1954', '1960', '1964', '1970'], a: 2 }
+    ]
+  },
+  {
+    id: 'q5', title: 'Business Basics', category: 'Business',
+    questions: [
+      { q: 'What is profit?', options: ['Revenue minus expenses', 'Total sales made', 'Money borrowed from a bank', 'The cost of goods'], a: 0 },
+      { q: 'What is a "customer"?', options: ['A person who supplies goods', 'A person who buys goods or services', 'A company auditor', 'A business partner'], a: 1 },
+      { q: 'What is a receipt used for?', options: ['Advertising a product', 'Proof of payment', 'Recording employee hours', 'Applying for a loan'], a: 1 },
+      { q: 'What is the best way to keep business records?', options: ['Memorise them', 'Record them consistently in writing', 'Only record large amounts', 'Ask customers to remember'], a: 1 },
+      { q: 'What does "inventory" mean?', options: ['Money owed to suppliers', 'Goods held for sale', 'The company logo', 'A list of employees'], a: 1 }
+    ]
+  },
+  {
+    id: 'q6', title: 'Health & Lifestyle', category: 'Wellness',
+    questions: [
+      { q: 'How many hours of sleep are recommended for most adults?', options: ['3 to 4 hours', '5 to 6 hours', '7 to 9 hours', '11 to 13 hours'], a: 2 },
+      { q: 'Which of these is a good source of protein?', options: ['Beans', 'White bread', 'Cooking oil', 'Sugar'], a: 0 },
+      { q: 'Why is drinking water important?', options: ['It replaces meals', 'It keeps the body hydrated', 'It cures all illnesses', 'It increases height'], a: 1 },
+      { q: 'What is the best way to prevent malaria?', options: ['Sleep under a treated mosquito net', 'Drink more water', 'Exercise daily', 'Eat more fruit'], a: 0 },
+      { q: 'How much moderate exercise is recommended per week for adults?', options: ['30 minutes', '60 minutes', '150 minutes', '500 minutes'], a: 2 }
+    ]
+  }
+];
+
+/* ============================================================
+   USER MODEL
+   ============================================================ */
+function createUser(name, contact, password){
+  return {
+    id: contact.trim().toLowerCase(),
+    name: name.trim(),
+    contact: contact.trim(),
+    pass: hashPassword(password),
+    balance: 0,
+    totalEarned: 0,
+    activated: false,
+    activationStatus: 'none',       // none | pending | active
+    activationRef: '',
+    activationSubmittedAt: 0,
+    quizzesDone: [],
+    adsWatchedToday: 0,
+    adsDate: todayKey(),
+    activity: [],
+    withdrawals: [],
+    joined: Date.now()
+  };
+}
+
+function addActivity(user, label, amount, type){
+  user.activity.unshift({ label, amount, type, time: Date.now() });
+  if (user.activity.length > 25) user.activity.length = 25;
+}
+
+function refreshDaily(user){
+  const t = todayKey();
+  if (user.adsDate !== t){
+    user.adsDate = t;
+    user.adsWatchedToday = 0;
+    persist();
+  }
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer;
+function toast(msg){
+  $('#toastMsg').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   AUTH SCREEN LOGIC
+   ============================================================ */
+function switchAuthTab(which){
+  $$('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.auth === which));
+  $('#signinForm').classList.toggle('hidden', which !== 'signin');
+  $('#signupForm').classList.toggle('hidden', which !== 'signup');
+  $('#siError').classList.remove('show');
+  $('#suError').classList.remove('show');
+}
+
+$$('.auth-tab').forEach(t => t.addEventListener('click', () => switchAuthTab(t.dataset.auth)));
+$$('[data-auth-go]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  switchAuthTab(a.dataset.authGo);
+}));
+
+function showAuthError(el, msg){
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+/* ---- Sign in ---- */
+$('#signinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#siError');
+  err.classList.remove('show');
+
+  const contact = $('#siContact').value.trim();
+  const pass = $('#siPass').value;
+
+  if (!contact) return showAuthError(err, 'Enter your email address or phone number.');
+  if (!pass) return showAuthError(err, 'Enter your password.');
+
+  const users = getUsers();
+  const user = users[contact.toLowerCase()];
+
+  if (!user) return showAuthError(err, 'No account found for that email or phone number.');
+  if (user.pass !== hashPassword(pass)) return showAuthError(err, 'Incorrect password. Please try again.');
+
+  localStorage.setItem(SESSION_KEY, user.id);
+  state.user = user;
+  $('#siPass').value = '';
+  startSession();
+});
+
+/* ---- Sign up ---- */
+$('#signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#suError');
+  err.classList.remove('show');
+
+  const name = $('#suName').value.trim();
+  const contact = $('#suContact').value.trim();
+  const pass = $('#suPass').value;
+  const pass2 = $('#suPass2').value;
+  const terms = $('#suTerms').checked;
+
+  if (name.length < 3) return showAuthError(err, 'Please enter your full name.');
+  if (!isEmail(contact) && !isPhone(contact))
+    return showAuthError(err, 'Enter a valid email address or phone number (e.g. 0971234567).');
+  if (pass.length < 6) return showAuthError(err, 'Your password must be at least 6 characters.');
+  if (pass !== pass2) return showAuthError(err, 'The two passwords do not match.');
+  if (!terms) return showAuthError(err, 'You must accept the Terms of Service to continue.');
+
+  const users = getUsers();
+  if (users[contact.toLowerCase()])
+    return showAuthError(err, 'An account with that email or phone number already exists.');
+
+  const user = createUser(name, contact, pass);
+  users[user.id] = user;
+  setUsers(users);
+
+  localStorage.setItem(SESSION_KEY, user.id);
+  state.user = user;
+
+  $('#signupForm').reset();
+  startSession();
+  toast('Welcome to DY Pay, ' + user.name.split(' ')[0] + '.');
+});
+
+/* ============================================================
+   SESSION
+   ============================================================ */
+function startSession(){
+  refreshDaily(state.user);
+  checkPendingActivation(state.user);
+  $('#authScreen').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  setView('dashboard');
+  renderShell();
+}
+
+function checkPendingActivation(user){
+  if (user.activationStatus === 'pending' &&
+      user.activationSubmittedAt &&
+      Date.now() - user.activationSubmittedAt > 8000){
+    user.activated = true;
+    user.activationStatus = 'active';
+    persist();
+    toast('Payment confirmed — your account is now active.');
+  }
+}
+
+$('#signOutBtn').addEventListener('click', () => {
+  stopAd();
+  localStorage.removeItem(SESSION_KEY);
+  state.user = null;
+  state.quiz = null;
+  $('#userMenu').classList.add('hidden');
+  $('#app').classList.add('hidden');
+  $('#authScreen').classList.remove('hidden');
+  switchAuthTab('signin');
+  window.scrollTo(0, 0);
+});
+
+$('#avatarBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  $('#userMenu').classList.toggle('hidden');
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#userMenu') && !e.target.closest('#avatarBtn')){
+    $('#userMenu').classList.add('hidden');
+  }
+});
+
+/* ============================================================
+   SHELL / NAVIGATION
+   ============================================================ */
+function renderShell(){
+  const u = state.user;
+  if (!u) return;
+  $('#topBalance').textContent = money(u.balance);
+  $('#avatarInitials').textContent = initials(u.name) || 'DP';
+  $('#umName').textContent = u.name;
+  $('#umContact').textContent = u.contact;
+}
+
+$$('.tab').forEach(tab => {
+  tab.addEventListener('click', () => setView(tab.dataset.view));
+});
+
+function setView(name){
+  if (state.view === 'ads' && name !== 'ads') stopAd();
+  state.view = name;
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === name));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'quizzes')   renderQuizzes();
+  if (name === 'ads')       renderAds();
+  if (name === 'withdraw')  renderWithdraw();
+  if (name === 'account')   renderAccount();
+
+  renderShell();
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const u = state.user;
+  const el = $('#view-dashboard');
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+  let banner = '';
+  if (!u.activated){
+    if (u.activationStatus === 'pending'){
+      banner = `
+        <div class="banner pending">
+          <div>
+            <strong><i class="fas fa-clock" style="color:var(--sky);margin-right:6px;"></i>Verification in progress</strong>
+            <p>We received your payment reference. Activation is usually completed within a few minutes.</p>
+          </div>
+          <button class="btn-outline" data-activate>View details</button>
+        </div>`;
+    } else {
+      banner = `
+        <div class="banner">
+          <div>
+            <strong>Your account is not activated</strong>
+            <p>Pay the one-time activation fee of ${money(ACTIVATION_FEE)} to unlock quizzes, ad rewards and withdrawals.</p>
+          </div>
+          <button class="btn-primary" data-activate>Activate account</button>
+        </div>`;
+    }
+  }
+
+  const activityHtml = u.activity.length
+    ? u.activity.map(a => `
+        <div class="act-item">
+          <div class="act-ico ${a.type}">
+            <i class="fas ${a.type === 'credit' ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+          </div>
+          <div class="act-body">
+            <strong>${a.label}</strong>
+            <span>${timeAgo(a.time)}</span>
+          </div>
+          <div class="act-amt ${a.type}">
+            ${a.type === 'credit' ? '+' : '−'}${money(a.amount)}
+          </div>
+        </div>`).join('')
+    : `<p class="empty">No activity yet. Complete a quiz or watch an ad to get started.</p>`;
+
+  el.innerHTML = `
+    <div class="view-head">
+      <h2>${greet}, ${u.name.split(' ')[0]}</h2>
+      <p>Here is a summary of your DY Pay account.</p>
+    </div>
+
+    ${banner}
+
+    <div class="balance-card">
+      <div class="bc-label">Available balance</div>
+      <div class="bc-amount">${money(u.balance)}</div>
+      <div class="bc-row">
+        <div><span>Total earned</span><strong>${money(u.totalEarned)}</strong></div>
+        <div><span>Quizzes done</span><strong>${u.quizzesDone.length}</strong></div>
+        <div><span>Status</span><strong>${u.activated ? 'Active' : 'Inactive'}</strong></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat">
+        <div class="s-label">Ads watched today</div>
+        <div class="s-value">${u.adsWatchedToday} / ${AD_DAILY_LIMIT}</div>
+      </div>
+      <div class="stat">
+        <div class="s-label">Available quizzes</div>
+        <div class="s-value">${QUIZZES.filter(q => !u.quizzesDone.includes(q.id)).length}</div>
+      </div>
+      <div class="stat">
+        <div class="s-label">Minimum withdrawal</div>
+        <div class="s-value">${money(MIN_WITHDRAW)}</div>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick" data-go="quizzes">
+        <i class="fas fa-circle-question"></i>
+        <strong>Take a quiz</strong>
+        <span>Earn up to ${money(5 * PER_CORRECT + PERFECT_BONUS)} per quiz</span>
+      </button>
+      <button class="quick" data-go="ads">
+        <i class="fas fa-play"></i>
+        <strong>Watch &amp; earn</strong>
+        <span>${money(AD_REWARD)} per completed ad</span>
+      </button>
+      <button class="quick" data-go="withdraw">
+        <i class="fas fa-money-bill-transfer"></i>
+        <strong>Withdraw funds</strong>
+        <span>Payouts to mobile money</span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-title">Recent activity</div>
+      <p class="card-sub">Your latest earnings and withdrawals.</p>
+      ${activityHtml}
+    </div>
+  `;
+
+  const act = $('[data-activate]', el);
+  if (act) act.addEventListener('click', openActivation);
+  $$('[data-go]', el).forEach(b => b.addEventListener('click', () => setView(b.dataset.go)));
+}
+
+/* ============================================================
+   QUIZZES VIEW
+   ============================================================ */
+function renderQuizzes(){
+  const u = state.user;
+  const el = $('#view-quizzes');
+  const maxReward = 5 * PER_CORRECT + PERFECT_BONUS;
+
+  el.innerHTML = `
+    <div class="view-head">
+      <h2>Quizzes</h2>
+      <p>Answer five questions and get paid instantly. ${money(PER_CORRECT)} per correct answer, plus ${money(PERFECT_BONUS)} for a perfect score.</p>
+    </div>
+    <div class="quiz-grid">
+      ${QUIZZES.map(q => {
+        const done = u.quizzesDone.includes(q.id);
+        return `
+          <div class="quiz-card">
+            <div class="qc-top">
+              <span class="qc-cat">${q.category}</span>
+              <span class="qc-reward">up to ${money(maxReward)}</span>
+            </div>
+            <h3>${q.title}</h3>
+            <p class="qc-desc">${q.questions.length} questions · about 2 minutes</p>
+            <button class="${done ? 'btn-outline' : 'btn-primary'} btn-block"
+                    data-quiz="${q.id}" ${done ? 'disabled' : ''}>
+              ${done ? '<i class="fas fa-check"></i> Completed' : 'Start quiz'}
+            </button>
+          </div>`;
+      }).join('')}
+    </div>
+  `;
+
+  $$('[data-quiz]', el).forEach(btn => {
+    btn.addEventListener('click', () => startQuiz(btn.dataset.quiz));
+  });
+}
+
+function startQuiz(id){
+  const u = state.user;
+  if (!u.activated){
+    openActivation();
+    return;
+  }
+  const quiz = QUIZZES.find(q => q.id === id);
+  if (!quiz || u.quizzesDone.includes(id)) return;
+
+  state.quiz = { quiz, index: 0, answers: new Array(quiz.questions.length).fill(null) };
+  renderQuizQuestion();
+  $('#quizModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderQuizQuestion(){
+  const { quiz, index, answers } = state.quiz;
+  const q = quiz.questions[index];
+  const body = $('#quizBody');
+  const isLast = index === quiz.questions.length - 1;
+
+  body.innerHTML = `
+    <div class="quiz-progress"><div style="width:${(index / quiz.questions.length) * 100}%"></div></div>
+    <div class="quiz-meta">Question ${index + 1} of ${quiz.questions.length} · ${quiz.title}</div>
+    <h3 class="quiz-q">${q.q}</h3>
+    <div class="q-options">
+      ${q.options.map((opt, i) => `
+        <div class="q-option ${answers[index] === i ? 'selected' : ''}" data-opt="${i}">
+          <span class="qmark">${String.fromCharCode(65 + i)}</span>
+          <span>${opt}</span>
+        </div>`).join('')}
+    </div>
+    <div class="quiz-actions">
+      <button class="btn-outline" id="quizPrev" ${index === 0 ? 'disabled' : ''}>Back</button>
+      <button class="btn-primary" id="quizNext" ${answers[index] === null ? 'disabled' : ''}>
+        ${isLast ? 'Finish &amp; claim' : 'Next'}
+      </button>
+    </div>
+  `;
+
+  $$('.q-option', body).forEach(opt => {
+    opt.addEventListener('click', () => {
+      state.quiz.answers[index] = Number(opt.dataset.opt);
+      renderQuizQuestion();
+    });
+  });
+
+  $('#quizPrev', body).addEventListener('click', () => {
+    if (state.quiz.index > 0){
+      state.quiz.index--;
+      renderQuizQuestion();
+    }
+  });
+
+  $('#quizNext', body).addEventListener('click', () => {
+    if (state.quiz.answers[state.quiz.index] === null) return;
+    if (isLast){
+      finishQuiz();
+    } else {
+      state.quiz.index++;
+      renderQuizQuestion();
+    }
+  });
+}
+
+function finishQuiz(){
+  const u = state.user;
+  const { quiz, answers } = state.quiz;
+
+  let correct = 0;
+  quiz.questions.forEach((q, i) => { if (answers[i] === q.a) correct++; });
+
+  const perfect = correct === quiz.questions.length;
+  const earned = correct * PER_CORRECT + (perfect ? PERFECT_BONUS : 0);
+
+  u.quizzesDone.push(quiz.id);
+  if (earned > 0){
+    u.balance += earned;
+    u.totalEarned += earned;
+    addActivity(u, quiz.title + ' quiz', earned, 'credit');
+  }
+  persist();
+
+  $('#quizBody').innerHTML = `
+    <div class="quiz-result">
+      <div class="qr-icon"><i class="fas fa-${perfect ? 'trophy' : 'check'}"></i></div>
+      <div class="qr-score">${correct} / ${quiz.questions.length}</div>
+      <div class="qr-text">${perfect ? 'Perfect score — bonus awarded.' : 'Here is what you earned.'}</div>
+      <div class="qr-earn">${money(earned)}</div>
+      <button class="btn-primary btn-block" id="quizDone">Back to quizzes</button>
+    </div>
+  `;
+
+  $('#quizDone').addEventListener('click', () => {
+    closeModal('quizModal');
+    state.quiz = null;
+    setView('quizzes');
+    renderShell();
+    if (earned > 0) toast(money(earned) + ' added to your balance.');
+  });
+
+  renderShell();
+}
+
+/* ============================================================
+   ADS VIEW
+   ============================================================ */
+function renderAds(){
+  const u = state.user;
+  const el = $('#view-ads');
+  const remaining = Math.max(0, AD_DAILY_LIMIT - u.adsWatchedToday);
+
+  el.innerHTML = `
+    <div class="view-head">
+      <h2>Watch &amp; earn</h2>
+      <p>Watch a short sponsored ad and earn ${money(AD_REWARD)} each time.</p>
+    </div>
+
+    <div class="card">
+      <div class="ad-frame" id="adFrame">
+        <span class="ad-label">Advertisement</span>
+        <div class="ad-stage" id="adStage">
+          <i class="fas fa-circle-play"></i>
+          <p>Press play to start your 15-second ad</p>
+        </div>
+        <div class="ad-bar"><div class="ad-progress" id="adProgress"></div></div>
+        <span class="ad-timer hidden" id="adTimer">15s</span>
+      </div>
+
+      <div class="ad-meta">
+        <div>
+          <div class="s-label" style="font-size:.64rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">
+            Ads remaining today
+          </div>
+          <strong style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;">${remaining} of ${AD_DAILY_LIMIT}</strong>
+        </div>
+        <button class="btn-primary" id="watchAdBtn" ${remaining === 0 ? 'disabled' : ''}>
+          <i class="fas fa-play"></i> ${remaining === 0 ? 'Daily limit reached' : 'Watch ad · earn ' + money(AD_REWARD)}
+        </button>
+      </div>
+    </div>
+  `;
+
+  $('#watchAdBtn').addEventListener('click', startAd);
+}
+
+function startAd(){
+  const u = state.user;
+  if (!u.activated){ openActivation(); return; }
+  if (u.adsWatchedToday >= AD_DAILY_LIMIT){ toast('Daily ad limit reached. Come back tomorrow.'); return; }
+  if (state.adTimer) return;
+
+  const stage = $('#adStage');
+  const progress = $('#adProgress');
+  const timer = $('#adTimer');
+
+  stage.classList.add('playing');
+  stage.innerHTML = `<i class="fas fa-circle-play"></i><p>Playing sponsored content…</p>`;
+  timer.classList.remove('hidden');
+  progress.style.width = '0%';
+
+  state.adRemaining = AD_DURATION;
+  timer.textContent = state.adRemaining + 's';
+
+  state.adTimer = setInterval(() => {
+    state.adRemaining--;
+    if (state.adRemaining <= 0){
+      clearInterval(state.adTimer);
+      state.adTimer = null;
+      finishAd();
+      return;
+    }
+    progress.style.width = (((AD_DURATION - state.adRemaining) / AD_DURATION) * 100) + '%';
+    timer.textContent = state.adRemaining + 's';
+  }, 1000);
+}
+
+function stopAd(){
+  if (state.adTimer){
+    clearInterval(state.adTimer);
+    state.adTimer = null;
+  }
+}
+
+function finishAd(){
+  const u = state.user;
+  u.adsWatchedToday += 1;
+  u.balance += AD_REWARD;
+  u.totalEarned += AD_REWARD;
+  addActivity(u, 'Ad reward', AD_REWARD, 'credit');
+  persist();
+
+  toast(money(AD_REWARD) + ' credited for watching the ad.');
+  renderAds();
+  renderShell();
+}
+
+/* ============================================================
+   WITHDRAW VIEW
+   ============================================================ */
+function renderWithdraw(){
+  const u = state.user;
+  const el = $('#view-withdraw');
+
+  const historyHtml = u.withdrawals.length
+    ? u.withdrawals.map(w => `
+        <div class="act-item">
+          <div class="act-ico debit"><i class="fas fa-arrow-up"></i></div>
+          <div class="act-body">
+            <strong>${w.method} · ${w.phone}</strong>
+            <span>${new Date(w.date).toLocaleDateString()} · ${w.status}</span>
+          </div>
+          <div class="act-amt debit">−${money(w.amount)}</div>
+        </div>`).join('')
+    : `<p class="empty">No withdrawals yet.</p>`;
+
+  el.innerHTML = `
+    <div class="view-head">
+      <h2>Withdraw</h2>
+      <p>Send your balance to your mobile money wallet. Minimum ${money(MIN_WITHDRAW)}.</p>
+    </div>
+
+    <div class="card" style="max-width:560px;">
+      <div class="card-title">Withdrawal request</div>
+      <p class="card-sub">Requests are processed within 24 hours on business days.</p>
+
+      <div class="field">
+        <label for="wdAmount">Amount (ZK)</label>
+        <input id="wdAmount" type="number" min="${MIN_WITHDRAW}" step="10" placeholder="${MIN_WITHDRAW}" />
+      </div>
+      <div class="field">
+        <label for="wdMethod">Mobile money provider</label>
+        <select id="wdMethod">
+          <option value="Airtel Money">Airtel Money</option>
+          <option value="MTN Money">MTN Money</option>
+          <option value="Zamtel Money">Zamtel Money</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wdPhone">Mobile money number</label>
+        <input id="wdPhone" type="tel" placeholder="e.g. 0971234567" />
+      </div>
+
+      <div class="form-error" id="wdError"></div>
+      <button class="btn-primary btn-block" id="wdSubmit">
+        <i class="fas fa-money-bill-transfer"></i> Request withdrawal
+      </button>
+      <p style="font-size:.75rem;color:var(--text-muted);margin-top:14px;text-align:center;">
+        Available balance: <strong style="color:var(--primary-dark);">${money(u.balance)}</strong>
+      </p>
+    </div>
+
+    <div class="card" style="max-width:560px;">
+      <div class="card-title">Withdrawal history</div>
+      <p class="card-sub">Your recent payout requests.</p>
+      ${historyHtml}
+    </div>
+  `;
+
+  $('#wdSubmit').addEventListener('click', submitWithdrawal);
+}
+
+function submitWithdrawal(){
+  const u = state.user;
+  const err = $('#wdError');
+  err.classList.remove('show');
+
+  if (!u.activated){
+    openActivation();
+    return;
+  }
+
+  const amount = Number($('#wdAmount').value);
+  const method = $('#wdMethod').value;
+  const phone = $('#wdPhone').value.trim();
+
+  if (!amount || amount < MIN_WITHDRAW)
+    return showAuthError(err, 'The minimum withdrawal amount is ' + money(MIN_WITHDRAW) + '.');
+  if (amount > u.balance)
+    return showAuthError(err, 'You do not have enough balance for this withdrawal.');
+  if (!isPhone(phone))
+    return showAuthError(err, 'Enter a valid mobile money number.');
+
+  u.balance -= amount;
+  u.withdrawals.unshift({
+    amount, method, phone, status: 'Pending', date: Date.now()
+  });
+  addActivity(u, 'Withdrawal · ' + method, amount, 'debit');
+  persist();
+
+  toast('Withdrawal request submitted.');
+  renderWithdraw();
+  renderShell();
+}
+
+/* ============================================================
+   ACCOUNT VIEW
+   ============================================================ */
+function renderAccount(){
+  const u = state.user;
+  const el = $('#view-account');
+
+  const statusText = u.activated ? 'Active' : (u.activationStatus === 'pending' ? 'Pending verification' : 'Not activated');
+  const statusColor = u.activated ? 'var(--green)' : (u.activationStatus === 'pending' ? 'var(--sky)' : 'var(--red)');
+
+  el.innerHTML = `
+    <div class="view-head">
+      <h2>Account</h2>
+      <p>Your profile and account settings.</p>
+    </div>
+
+    <div class="card" style="max-width:620px;">
+      <div class="card-title">Profile</div>
+      <p class="card-sub">Details linked to this account.</p>
+
+      <div class="act-item" style="border-bottom:1px solid var(--border);">
+        <div class="act-body"><strong>Full name</strong><span>${u.name}</span></div>
+      </div>
+      <div class="act-item" style="border-bottom:1px solid var(--border);">
+        <div class="act-body"><strong>Email / phone</strong><span>${u.contact}</span></div>
+      </div>
+      <div class="act-item" style="border-bottom:1px solid var(--border);">
+        <div class="act-body"><strong>Account status</strong>
+          <span style="color:${statusColor};font-weight:600;">${statusText}</span>
+        </div>
+      </div>
+      <div class="act-item" style="border-bottom:1px solid var(--border);">
+        <div class="act-body"><strong>Member since</strong><span>${new Date(u.joined).toLocaleDateString()}</span></div>
+      </div>
+      <div class="act-item">
+        <div class="act-body"><strong>Total earned</strong><span>${money(u.totalEarned)}</span></div>
+      </div>
+
+      ${u.activated
+        ? ''
+        : `<button class="btn-primary btn-block" style="margin-top:18px;" data-activate>
+             <i class="fas fa-bolt"></i> Activate account
+           </button>`}
+    </div>
+  `;
+
+  const act = $('[data-activate]', el);
+  if (act) act.addEventListener('click', openActivation);
+}
+
+/* ============================================================
+   ACTIVATION
+   ============================================================ */
+function openActivation(){
+  const u = state.user;
+  if (u.activated){
+    toast('Your account is already active.');
+    return;
+  }
+  $('#actError').classList.remove('show');
+  $('#actRef').value = u.activationRef || '';
+  $('#activationModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+$('#actSubmit').addEventListener('click', () => {
+  const u = state.user;
+  const err = $('#actError');
+  err.classList.remove('show');
+
+  const ref = $('#actRef').value.trim();
+  const phone = $('#actPhone').value.trim();
+
+  if (ref.length < 4)
+    return showAuthError(err, 'Enter the transaction reference from your payment.');
+  if (!isPhone(phone))
+    return showAuthError(err, 'Enter a valid number you paid from.');
+
+  u.activationRef = ref;
+  u.activationStatus = 'pending';
+  u.activationSubmittedAt = Date.now();
+  persist();
+
+  closeModal('activationModal');
+  toast('Payment details received. Verifying…');
+  renderShell();
+
+  setTimeout(() => {
+    if (!state.user || state.user.activated) return;
+    checkPendingActivation(state.user);
+    if (state.view === 'dashboard') renderDashboard();
+    if (state.view === 'account') renderAccount();
+    renderShell();
+  }, 8200);
+});
+
+/* ============================================================
+   MODAL HELPERS
+   ============================================================ */
+$$('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+
+function closeModal(id){
+  $('#' + id).classList.remove('open');
+  document.body.style.overflow = '';
+  if (id === 'quizModal'){
+    state.quiz = null;
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    $$('.modal.open').forEach(m => closeModal(m.id));
+    $('#userMenu').classList.add('hidden');
+  }
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(function boot(){
+  const user = loadSessionUser();
+  if (user){
+    state.user = user;
+    startSession();
+  } else {
+    $('#authScreen').classList.remove('hidden');
+    $('#app').classList.add('hidden');
+  }
+})();
+</script>
+</body>
+</html>
